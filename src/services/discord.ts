@@ -20,12 +20,21 @@ export async function sendUdemyCodeToDiscord(
     throw new Error('Channel not found or is not a text channel');
   }
 
+  const formattedDate = new Date(date).toLocaleString('pl-PL', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  });
+
   const embed = new EmbedBuilder()
     .setTitle('Udemy - Nowy kod logowania')
     .setColor(0x175ddc)
     .addFields(
       { name: '🔑 Kod', value: `\`${code}\``, inline: false },
-      { name: '📅 Data', value: date, inline: false },
+      { name: '📅 Data', value: formattedDate, inline: false },
     )
     .setTimestamp();
 
@@ -49,12 +58,21 @@ export async function sendBitwardenCodeToDiscord(
     throw new Error('Channel not found or is not a text channel');
   }
 
+  const formattedDate = new Date(date).toLocaleString('pl-PL', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  });
+
   const embed = new EmbedBuilder()
     .setTitle('Bitwarden - Kod weryfikacyjny')
     .setColor(0x175ddc)
     .addFields(
       { name: '🔑 Kod', value: `\`${info.code}\``, inline: false },
-      { name: '📅 Data', value: date, inline: false },
+      { name: '📅 Data', value: formattedDate, inline: false },
       { name: '🌐 IP', value: info.ip, inline: true },
       { name: '💻 Device', value: info.deviceType, inline: true },
     )
