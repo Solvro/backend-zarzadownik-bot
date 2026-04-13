@@ -35,6 +35,10 @@ emailRouter.post('/webhook', async (c) => {
     const payload: EmailPayload = result.data;
     const fromEmail = payload.from.toLowerCase();
 
+    console.log(
+      `Received email from: ${payload.from}, subject: ${payload.subject}, body: ${payload.body}`,
+    );
+
     if (fromEmail.includes('udemy')) {
       const code = extractUdemyCode(payload.body);
 
