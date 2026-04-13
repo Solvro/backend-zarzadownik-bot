@@ -1,9 +1,5 @@
 export function extractUdemyCode(body: string): string | null {
-  const patterns = [
-    /\b\d{6}\b/,
-    /kod[:\s]+(\d{6})/i,
-    /code[:\s]+(\d{6})/i,
-  ];
+  const patterns = [/\d{6}/, /kod[:\s]*(\d{6})/i, /code[:\s]*(\d{6})/i];
 
   for (const pattern of patterns) {
     const match = body.match(pattern);
