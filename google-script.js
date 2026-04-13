@@ -17,19 +17,11 @@ function forwardEmailsToEndpoint() {
 
     for (const thread of threads) {
       const messages = thread.getMessages();
-      let anyProcessed = false;
 
       for (const message of messages) {
         if (message.isUnread()) {
-          if (processMessage(message)) {
-            anyProcessed = true;
-          }
+          processMessage(message);
         }
-      }
-
-      if (anyProcessed) {
-        thread.moveToArchive();
-        Logger.log(`Thread archived`);
       }
     }
 
@@ -74,7 +66,8 @@ function processMessage(message) {
 
     if (responseCode === 200) {
       message.markRead();
-      Logger.log(`✓ Email forwarded successfully and marked as read`);
+      message.moveToTrash();
+      Logger.log(`✓ Email forwarded successfully, marked as read and deleted`);
       return true;
     } else {
       Logger.log(`✗ Failed to forward email. Status: ${responseCode}`);
